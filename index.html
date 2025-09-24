@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- clave para celulares -->
+  <title>Simple Past Story - Little Red Riding Hood</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      max-width: 800px;
+      width: 95%; /* se adapta a celulares */
+    }
+    h2 {
+      color: #333;
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.4em;
+    }
+    p {
+      margin: 8px 0;
+      line-height: 1.6;
+      font-size: 1em;
+    }
+    .blank {
+      width: 100px; /* más pequeño para caber en móvil */
+      padding: 5px;
+      margin: 2px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      text-align: center;
+    }
+    .blank:focus {
+      border-color: #66a6ff;
+      outline: none;
+    }
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 12px 25px;
+      font-size: 16px;
+      background: #66a6ff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #4a8de8;
+    }
+    .word-bank {
+      background: #f0f4ff;
+      padding: 10px;
+      border-radius: 10px;
+      margin: 15px 0;
+      text-align: center;
+      font-size: 0.95em;
+    }
+    .word-bank b {
+      color: #333;
+    }
+    .correct {
+      color: green;
+      font-weight: bold;
+      margin-left: 8px;
+    }
+    .incorrect {
+      color: red;
+      font-weight: bold;
+      margin-left: 8px;
+    }
+
+    /* 📱 Ajustes especiales para pantallas pequeñas */
+    @media (max-width: 600px) {
+      .blank {
+        width: 80px;
+        font-size: 12px;
+      }
+      h2 {
+        font-size: 1.2em;
+      }
+      p {
+        font-size: 0.95em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Little Red Riding Hood (Simple Past)</h2>
+    <p>
+      1. Once upon a time, a little girl <input class="blank" id="q1"> in a small village.<span id="r1"></span><br>
+      2. She <input class="blank" id="q2"> a red hood every day.<span id="r2"></span><br>
+      3. Her grandmother <input class="blank" id="q3"> in the forest.<span id="r3"></span><br>
+      4. One day, her mother <input class="blank" id="q4"> her a basket of food.<span id="r4"></span><br>
+      5. The girl <input class="blank" id="q5"> the basket carefully.<span id="r5"></span><br>
+      6. She <input class="blank" id="q6"> through the forest happily.<span id="r6"></span><br>
+      7. On the way, she <input class="blank" id="q7"> some beautiful flowers.<span id="r7"></span><br>
+      8. She <input class="blank" id="q8"> the flowers and <input class="blank" id="q9"> them in her basket.<span id="r8"></span><span id="r9"></span><br>
+      9. Suddenly, a wolf <input class="blank" id="q10"> in front of her.<span id="r10"></span><br>
+      10. The wolf <input class="blank" id="q11"> her where she was going.<span id="r11"></span><br>
+      11. She <input class="blank" id="q12"> that she was going to her grandmother’s house.<span id="r12"></span><br>
+      12. The wolf <input class="blank" id="q13"> quickly to the house first.<span id="r13"></span><br>
+      13. He <input class="blank" id="q14"> the grandmother inside.<span id="r14"></span><br>
+      14. Then he <input class="blank" id="q15"> into her bed.<span id="r15"></span><br>
+      15. When the girl <input class="blank" id="q16"> the house, she <input class="blank" id="q17"> the wolf in the bed.<span id="r16"></span><span id="r17"></span><br>
+      16. She <input class="blank" id="q18"> that he looked strange.<span id="r18"></span><br>
+      17. She <input class="blank" id="q19">, “Grandmother, what big eyes you have!”<span id="r19"></span><br>
+      18. The wolf <input class="blank" id="q20"> loudly and jumped at her.<span id="r20"></span><br>
+    </p>
+
+    <div class="word-bank">
+      <h3>Word Bank</h3>
+      <p><b>arrived, asked, carried, cried, entered, gave, lived, looked, picked, put, ran, said, saw, shouted, slept, walked, wore</b></p>
+    </div>
+
+    <button onclick="checkAnswers()">Check Answers</button>
+  </div>
+
+  <script>
+    function checkAnswers() {
+      const answers = {
+        q1: "lived",
+        q2: "wore",
+        q3: "lived",
+        q4: "gave",
+        q5: "carried",
+        q6: "walked",
+        q7: "saw",
+        q8: "picked",
+        q9: "put",
+        q10: "arrived",
+        q11: "asked",
+        q12: "said",
+        q13: "ran",
+        q14: "entered",
+        q15: "slept",
+        q16: "arrived",
+        q17: "saw",
+        q18: "looked",
+        q19: "cried",
+        q20: "shouted"
+      };
+
+      for (let key in answers) {
+        let userInput = document.getElementById(key).value.trim().toLowerCase();
+        let feedback = document.getElementById("r" + key.slice(1));
+        if (userInput === answers[key]) {
+          feedback.innerHTML = `<span class="correct">✔</span>`;
+        } else {
+          feedback.innerHTML = `<span class="incorrect">✘</span>`;
+        }
+      }
+    }
+  </script>
+</body>
+</html>
